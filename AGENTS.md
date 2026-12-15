@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Product catalog lives in `src/lib/products.ts` (prices in cents); pages read it from there. Why: one source for cards, product page and cart totals.
+- Cart math is pure functions in `src/lib/cart.ts`, tested in `src/test/cart.test.ts`; `src/components/cart-context.tsx` only holds state. Why: totals stay testable without React.
+- Shared header, footer and cart drawer are mounted in `src/routes/__root.tsx`. Why: every page shares one cart.
+- Colors, fonts and the hard-shadow/outline utilities are tokens in `src/styles.css`; components use those tokens, not raw color classes. Why: the brand palette changes in one place.
+- Site copy is Brazilian Portuguese. Why: the audience is in Brazil.
